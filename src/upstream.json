@@ -1,0 +1,436 @@
+{
+	"alpine": {
+		"latest": {
+			"version": "3.24.4",
+			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+			"platforms": {
+				"linux/amd64": {
+					"arch": "x86_64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-minirootfs-3.24.4-x86_64.tar.gz",
+					"size": 3704088,
+					"sha256": "cdaa38cb8de3537967ee5b6c9b6cd00cc962da2b018e6eea48696bb274923012",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm64": {
+					"arch": "aarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/aarch64/alpine-minirootfs-3.24.4-aarch64.tar.gz",
+					"size": 4029843,
+					"sha256": "4b14c18f7e90a063b61462ea1462a5732c154bf6adad594974fe6487cd98a8de",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v7": {
+					"arch": "armv7",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/armv7/alpine-minirootfs-3.24.4-armv7.tar.gz",
+					"size": 3183087,
+					"sha256": "2054061dafea7fe4cd38015701ee77119e780dd0382d0c32fad56986fe31b699",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v6": {
+					"arch": "armhf",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/armhf/alpine-minirootfs-3.24.4-armhf.tar.gz",
+					"size": 3440211,
+					"sha256": "5d3c3debe55cbfca4f5b4252b0a3a7f75434bb6b6e3e1859fe917e02a4a326ed",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/386": {
+					"arch": "x86",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86/alpine-minirootfs-3.24.4-x86.tar.gz",
+					"size": 3545978,
+					"sha256": "df793865bf166c10acaad3a4d5d40498f9ee3f89fa405d39c7f540464fb3b0c1",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/ppc64le": {
+					"arch": "ppc64le",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/ppc64le/alpine-minirootfs-3.24.4-ppc64le.tar.gz",
+					"size": 3682274,
+					"sha256": "1d3b4cf358653265f42e2b465fd2e3ab44966ab20eacda3dd6da4bcf5efe4f53",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/s390x": {
+					"arch": "s390x",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/s390x/alpine-minirootfs-3.24.4-s390x.tar.gz",
+					"size": 3616280,
+					"sha256": "a9ca217e1f040091f12fe194f2571ba213b67b58df0bb97483ff67b7fb844a20",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/riscv64": {
+					"arch": "riscv64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/alpine-minirootfs-3.24.4-riscv64.tar.gz",
+					"size": 3451625,
+					"sha256": "010683db6c73b3ad1c334fc8f93f64ae748ef67ae6d69e964929aeaf8517bff3",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/loong64": {
+					"arch": "loongarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/loongarch64/alpine-minirootfs-3.24.4-loongarch64.tar.gz",
+					"size": 3396632,
+					"sha256": "19b35a5f16364e553fea080c8829e8ee7f39d5082bae90a923138af2bac33626",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r32",
+						"busybox-binsh": "1.37.0-r32",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r32",
+						"zlib": "1.4-r0"
+					}
+				}
+			}
+		},
+		"v3.23": {
+			"version": "3.23.8",
+			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+			"platforms": {
+				"linux/amd64": {
+					"arch": "x86_64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.8-x86_64.tar.gz",
+					"size": 3702300,
+					"sha256": "56e2810205c17a5dff78cdd7b2c2af4ccdef16f18d765d5bb0f527438b136676",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm64": {
+					"arch": "aarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-3.23.8-aarch64.tar.gz",
+					"size": 4027855,
+					"sha256": "3f1bd6811370264cc363bb991ff15ac67621b239ea6e25ff2eb22af3d0641473",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v7": {
+					"arch": "armv7",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/armv7/alpine-minirootfs-3.23.8-armv7.tar.gz",
+					"size": 3182133,
+					"sha256": "ef53a3a88f1a4d1ff7c3487b2d388ad55b192e3d59cb250e2e24731422a58c5c",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v6": {
+					"arch": "armhf",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/armhf/alpine-minirootfs-3.23.8-armhf.tar.gz",
+					"size": 3438036,
+					"sha256": "70739dcc2b11545856f55881233e1f56a9d4f3ff5ccd08619de477bd989d781e",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/386": {
+					"arch": "x86",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86/alpine-minirootfs-3.23.8-x86.tar.gz",
+					"size": 3544284,
+					"sha256": "2e8ba8a8801fb74cd0d32ab8ba8bae3f6ba9f271ed6a086f5ce4cb0226ee4ed4",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/ppc64le": {
+					"arch": "ppc64le",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/ppc64le/alpine-minirootfs-3.23.8-ppc64le.tar.gz",
+					"size": 3679859,
+					"sha256": "273a456c29e65f18a02b29d7e9227e0e31b7034c83b736e7f936c7342b60792f",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/s390x": {
+					"arch": "s390x",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/s390x/alpine-minirootfs-3.23.8-s390x.tar.gz",
+					"size": 3614435,
+					"sha256": "d81a93017088cccc972128a52c97e43845ad6dc0e8b167d4977cfe68bc44e462",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/riscv64": {
+					"arch": "riscv64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/riscv64/alpine-minirootfs-3.23.8-riscv64.tar.gz",
+					"size": 3448347,
+					"sha256": "8d811b1aff11a6e40433c219142e06496a4f92dd06d86eefca58f62602ce3f24",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/loong64": {
+					"arch": "loongarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/loongarch64/alpine-minirootfs-3.23.8-loongarch64.tar.gz",
+					"size": 3394850,
+					"sha256": "59cd1f7b6c13936586cfba01ceb68f5b5974be112614820cb055e60b0e999055",
+					"upgrades": {
+						"apk-tools": "3.0.11-r0",
+						"busybox": "1.37.0-r31",
+						"busybox-binsh": "1.37.0-r31",
+						"libapk": "3.0.11-r0",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r31",
+						"zlib": "1.4-r0"
+					}
+				}
+			}
+		},
+		"v3.22": {
+			"version": "3.22.8",
+			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+			"platforms": {
+				"linux/amd64": {
+					"arch": "x86_64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/alpine-minirootfs-3.22.8-x86_64.tar.gz",
+					"size": 3647469,
+					"sha256": "2d7f46af9b7e86ad64ebeba3fe9b75b62dd5b259e708afb2ab21268f627696e5",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm64": {
+					"arch": "aarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/alpine-minirootfs-3.22.8-aarch64.tar.gz",
+					"size": 3971704,
+					"sha256": "36091efacd083c1cf5a8c837272530bff4fc72db1fbfdef559f52de0d890bca4",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v7": {
+					"arch": "armv7",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/armv7/alpine-minirootfs-3.22.8-armv7.tar.gz",
+					"size": 3130793,
+					"sha256": "a641f002abf617db94379110ffa798e0ed9903dbcec2bb1caa79df1fc7af8e8c",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/arm/v6": {
+					"arch": "armhf",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/armhf/alpine-minirootfs-3.22.8-armhf.tar.gz",
+					"size": 3378398,
+					"sha256": "1eba584655d74b4705ad2b3260aea0265644b1cc1acee10a0cba1b5d7aa8196b",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/386": {
+					"arch": "x86",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86/alpine-minirootfs-3.22.8-x86.tar.gz",
+					"size": 3482553,
+					"sha256": "8e30123124a53fde96125d4c45818f1c20adfcc32c7de7bfb0e3bc7c1b4d8f6e",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/ppc64le": {
+					"arch": "ppc64le",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/ppc64le/alpine-minirootfs-3.22.8-ppc64le.tar.gz",
+					"size": 3591988,
+					"sha256": "b67693b95b8577b3107759dc33952842160efbd4cc79b1fa5249468174d31848",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/s390x": {
+					"arch": "s390x",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/s390x/alpine-minirootfs-3.22.8-s390x.tar.gz",
+					"size": 3542236,
+					"sha256": "d773acc3b62a5e75612d2fc82ed3426ef25e4bcbd34975bbb47126c3d1740e38",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/riscv64": {
+					"arch": "riscv64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/riscv64/alpine-minirootfs-3.22.8-riscv64.tar.gz",
+					"size": 3386085,
+					"sha256": "6741018065885b1dba66fb122e0ef0a8c73ff5ac6f24c351fb46398973f88b9b",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				},
+				"linux/loong64": {
+					"arch": "loongarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/loongarch64/alpine-minirootfs-3.22.8-loongarch64.tar.gz",
+					"size": 3340900,
+					"sha256": "10a735c456328c516efb1e548f25a6545acc7cf28bf6b715a39c0a0b465bfe87",
+					"upgrades": {
+						"busybox": "1.37.0-r21",
+						"busybox-binsh": "1.37.0-r21",
+						"libcrypto3": "3.5.10-r0",
+						"libssl3": "3.5.10-r0",
+						"ssl_client": "1.37.0-r21",
+						"zlib": "1.4-r0"
+					}
+				}
+			}
+		}
+	}
+}
