@@ -136,3 +136,7 @@ trivy image peakimages/alpine:latest
 Every Alpine patch and every newer package becomes a patch version of the image, every new Alpine branch a minor version with a new line. A check for them runs every two hours.
 
 The image version follows semantic versioning independently of Alpine, a tag is `<Alpine version>-v<image version>`, such as `3.24.4-v0.1.0`. Every release is listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Trademarks
+
+This image is built and published by PeakImages. All third-party product names, logos and trademarks are the property of their respective owners and are used solely for identification. PeakImages claims no interest in those marks, and no affiliation, sponsorship or endorsement is implied.
