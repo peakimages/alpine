@@ -1,0 +1,142 @@
+name: Tests
+
+on:
+  workflow_call:
+    inputs:
+      lines:
+        description: The upstream lines the build workflow built as JSON
+        type: string
+        required: true
+
+permissions: {}
+
+cache-mode: none
+
+env:
+  # https://github.com/jdx/mise/releases/tag/v2026.12.0
+  MISE_VERSION: 2026.12.0
+  # https://github.com/tonistiigi/binfmt/releases/tag/deploy/v10.2.3-68
+  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.2.3-68@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+  # https://github.com/github/gh-actions-lock/releases/tag/v0.5.1
+  GH_ACTIONS_LOCK_VERSION: v0.5.1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint repository
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04 # https://github.com/actions/runner-images
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tools that mise.lock pins
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          cache: false
+
+      - name: Lint the repository
+        run: mise run test:lint
+
+      - name: Verify the action lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock --pin "$GH_ACTIONS_LOCK_VERSION"
+          gh actions-lock --verify
+
+  test:
+    name: Test image (${{ matrix.line.name }}, ${{ matrix.variant }}, ${{ matrix.platform }})
+    permissions:
+      contents: read
+    runs-on: ${{ matrix.runner }} # https://github.com/actions/runner-images
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ${{ fromJSON(inputs.lines) }}
+        variant: [runtime, builder]
+        platform: [linux/amd64, linux/arm64, linux/arm/v7, linux/arm/v6, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/loong64]
+        include:
+          - platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-26.04
+          - platform: linux/arm64
+            arch: arm64
+            runner: ubuntu-26.04-arm
+          - platform: linux/arm/v7
+            arch: armv7
+            runner: ubuntu-26.04-arm
+            qemu: true
+          - platform: linux/arm/v6
+            arch: armv6
+            runner: ubuntu-26.04-arm
+            qemu: true
+          - platform: linux/riscv64
+            arch: riscv64
+            runner: ubuntu-26.04
+            qemu: true
+          - platform: linux/ppc64le
+            arch: ppc64le
+            runner: ubuntu-26.04
+            qemu: true
+          - platform: linux/s390x
+            arch: s390x
+            runner: ubuntu-26.04
+            qemu: true
+          - platform: linux/386
+            arch: "386"
+            runner: ubuntu-24.04 # until https://github.com/actions/runner-images/issues/14790 is fixed
+          - platform: linux/loong64
+            arch: loong64
+            runner: ubuntu-26.04
+            qemu: true
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the image
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: image-${{ matrix.line.name }}-${{ matrix.variant }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/image
+
+      - name: Set up QEMU
+        if: ${{ matrix.qemu }}
+        uses: docker/setup-qemu-action@v4.4.0
+        with:
+          image: ${{ env.BINFMT_IMAGE }}
+          cache-image: false
+
+      - name: Switch Docker to the containerd image store
+        if: ${{ matrix.runner == 'ubuntu-24.04' }} # until https://github.com/actions/runner-images/issues/14790 is fixed
+        run: |
+          config="$(sudo cat /etc/docker/daemon.json 2> /dev/null || echo '{}')"
+          jq '.features."containerd-snapshotter" = true' <<< "$config" | sudo tee /etc/docker/daemon.json > /dev/null
+          sudo systemctl restart docker
+
+      - name: Load the image
+        run: tar -cf - -C "$RUNNER_TEMP/image" . | docker load
+
+      - name: Install mise
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: ${{ env.MISE_VERSION }}
+          install: false
+          cache: false
+
+      - name: Test the image
+        env:
+          VARIANT: ${{ matrix.variant }}
+          MISE_TASK_RUN_AUTO_INSTALL: false # the tests need none of the linters
+        run: mise run test peakimages/alpine:test
