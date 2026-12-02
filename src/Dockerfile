@@ -15,7 +15,7 @@ ARG CREATED
 ARG REVISION
 
 # apk installs the packages of the target platform without running them, so no build runs under QEMU
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE} AS rootfs
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE} AS build
 
 ARG ALPINE_VERSION
 ARG TARGETPLATFORM
@@ -68,7 +68,7 @@ FROM base AS builder
 ARG ALPINE_VERSION
 ARG IMAGE_VERSION
 
-COPY --from=rootfs /minirootfs/ /
+COPY --from=build /minirootfs/ /
 
 LABEL org.opencontainers.image.version="${ALPINE_VERSION}-builder-v${IMAGE_VERSION}" \
     dev.peakimages.image.variant="builder" \
@@ -82,7 +82,7 @@ FROM base AS runtime
 ARG ALPINE_VERSION
 ARG IMAGE_VERSION
 
-COPY --from=rootfs /rootfs/ /
+COPY --from=build /rootfs/ /
 
 LABEL org.opencontainers.image.version="${ALPINE_VERSION}-v${IMAGE_VERSION}" \
     dev.peakimages.image.variant="runtime" \
