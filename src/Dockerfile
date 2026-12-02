@@ -14,9 +14,11 @@ ARG SOURCE_DATE_EPOCH
 ARG CREATED
 ARG REVISION
 
-FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE} AS verify
+# apk installs the packages of the target platform without running them, so no build runs under QEMU
+FROM --platform=${BUILDPLATFORM} ${BASE_IMAGE} AS rootfs
 
 ARG ALPINE_VERSION
+ARG TARGETPLATFORM
 
 # gpgv and jq are only used to check the minirootfs, so they are not pinned to a specific version
 # hadolint ignore=DL3018
@@ -24,40 +26,14 @@ RUN apk add --no-cache gpgv jq
 
 WORKDIR /src
 COPY --chmod=0644 upstream.json alpine.asc verify.sh ./
-RUN jq --arg version "$ALPINE_VERSION" '.alpine[] | select(.version == $version)' upstream.json > alpine.json
-
-FROM verify AS build-minirootfs
-
-ARG BUILDPLATFORM
-
-RUN url="$(jq -r --arg platform "$BUILDPLATFORM" '.platforms[$platform].url // empty' alpine.json)" \
+RUN jq --arg version "$ALPINE_VERSION" '.alpine[] | select(.version == $version)' upstream.json > alpine.json \
+    && url="$(jq -r --arg platform "$TARGETPLATFORM" '.platforms[$platform].url // empty' alpine.json)" \
     && wget -q "$url" \
     && wget -q "$url.asc" \
-    && sh verify.sh alpine.json "$BUILDPLATFORM"
+    && sh verify.sh alpine.json "$TARGETPLATFORM"
 
-FROM verify AS target-minirootfs
-
-ARG TARGETPLATFORM
-
-RUN url="$(jq -r --arg platform "$TARGETPLATFORM" '.platforms[$platform].url // empty' alpine.json)" \
-    && wget -q "$url" \
-    && wget -q "$url.asc" \
-    && sh verify.sh alpine.json "$TARGETPLATFORM" \
-    && jq -r --arg platform "$TARGETPLATFORM" '.platforms[$platform].upgrades // {} | to_entries[] | "\(.key)=\(.value)"' alpine.json > upgrades.txt
-
-# apk installs the packages of the target platform without running them, so no build runs under QEMU
-FROM --platform=${BUILDPLATFORM} scratch AS rootfs
-
-COPY --from=build-minirootfs /minirootfs/ /
-COPY --from=target-minirootfs /minirootfs/ /rootfs/builder/
-
-ARG ALPINE_VERSION
-ARG TARGETPLATFORM
-
-WORKDIR /src
-COPY --from=target-minirootfs /src/upgrades.txt ./
 COPY --chmod=0644 rootfs.sh ./
-RUN sh /src/rootfs.sh
+RUN sh rootfs.sh
 
 FROM scratch AS base
 
@@ -92,7 +68,7 @@ FROM base AS builder
 ARG ALPINE_VERSION
 ARG IMAGE_VERSION
 
-COPY --from=rootfs /rootfs/builder/ /
+COPY --from=rootfs /minirootfs/ /
 
 LABEL org.opencontainers.image.version="${ALPINE_VERSION}-builder-v${IMAGE_VERSION}" \
     dev.peakimages.image.variant="builder" \
@@ -106,7 +82,7 @@ FROM base AS runtime
 ARG ALPINE_VERSION
 ARG IMAGE_VERSION
 
-COPY --from=rootfs /rootfs/runtime/ /
+COPY --from=rootfs /rootfs/ /
 
 LABEL org.opencontainers.image.version="${ALPINE_VERSION}-v${IMAGE_VERSION}" \
     dev.peakimages.image.variant="runtime" \

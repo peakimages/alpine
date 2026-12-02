@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 
-BUILDER_DIR=/rootfs/builder
-RUNTIME_DIR=/rootfs/runtime
+PIN_FILE=/src/alpine.json
+BUILDER_DIR=/minirootfs
+RUNTIME_DIR=/rootfs
 RUNTIME_PACKAGES="alpine-keys,alpine-release,ca-certificates-bundle,musl"
 
 die() {
@@ -20,6 +21,7 @@ main() {
 }
 
 upgrade_packages() {
+	jq -r --arg platform "$TARGETPLATFORM" '.platforms[$platform].upgrades // {} | to_entries[] | "\(.key)=\(.value)"' "$PIN_FILE" > /src/upgrades.txt
 	[ -s /src/upgrades.txt ] || return 0
 	cp "$BUILDER_DIR/etc/apk/world" /src/world
 	run_apk "$BUILDER_DIR" add < /src/upgrades.txt
@@ -62,7 +64,7 @@ create_directories() {
 }
 
 remove_write_permissions() {
-	find /rootfs ! -type l ! -perm -1000 \( -perm -0020 -o -perm -0002 \) -exec chmod go-w {} +
+	find "$BUILDER_DIR" "$RUNTIME_DIR" ! -type l ! -perm -1000 \( -perm -0020 -o -perm -0002 \) -exec chmod go-w {} +
 }
 
 run_apk() {
