@@ -115,6 +115,7 @@ Missing description and license on ghcr.io
 The check upstream workflow opens one pull request per branch for every new Alpine release, branch or newer package, `feat(release): bump Alpine version to v3.24.5` or `feat(release): bump the packages of Alpine v3.24.4`. It sets the next image version in `release.json` and lists the updates of every line in one section of `CHANGELOG.md`, so squash merging it publishes the release:
 
 - An Alpine patch or a newer package is a patch, a new or removed line a minor
+- Every release ships every line with the new image version, also the lines without an update. A change to `src/upstream.json` that keeps the image version stops the release
 - A new Alpine branch such as v3.25 moves `latest` to it and keeps the branch `latest` leaves as the line `v3.24`
 - A line whose Alpine branch reached its end of life is removed, its tags stay where they are
 - Change files on the branch stop the check until `scripts/release.sh` releases them, the release would ship them without their notes
