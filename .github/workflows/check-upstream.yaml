@@ -58,34 +58,7 @@ jobs:
           ref: ${{ matrix.branch }}
           persist-credentials: false
 
-      - name: Check alpinelinux.org and pin a new Alpine release, newer packages or newer dependencies
-        run: PULL_REQUEST_FILE="$RUNNER_TEMP/pull-request.md" scripts/check-upstream.sh
-
-      - name: Open a pull request for the new release
+      - name: Check alpinelinux.org and open a pull request for a new Alpine release, newer packages or newer dependencies
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE: ${{ matrix.branch }}
-        run: |
-          git diff --quiet && exit 0
-          { read -r title; read -r branch; } < "$RUNNER_TEMP/pull-request.md"
-          [ "$BASE" = main ] || branch="$branch-${BASE//\//-}"
-          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
-            echo "$branch exists on origin already, its pull request is open or the branch was kept"
-            exit 0
-          fi
-          tail -n +3 "$RUNNER_TEMP/pull-request.md" > "$RUNNER_TEMP/body.md"
-          cat >> "$RUNNER_TEMP/body.md" <<BODY
-
-          > [!IMPORTANT]
-          > Squash merge this PR to keep the commit history clean.
-          BODY
-          gh auth setup-git
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --create "$branch"
-          git commit --all --quiet --message "$title"
-          git push --quiet --set-upstream origin "$branch"
-          new_pr="$(gh pr create --base "$BASE" --head "$branch" --title "$title" --label bot/upstream --body-file "$RUNNER_TEMP/body.md")"
-          for open_pr in $(gh pr list --label bot/upstream --base "$BASE" --json url --jq '.[].url'); do
-            [ "$open_pr" = "$new_pr" ] || gh pr close "$open_pr" --delete-branch --comment "Superseded by $new_pr"
-          done
+        run: scripts/check-upstream.sh --pull-request

@@ -5,7 +5,6 @@ OPTION="$*"
 MIRROR=https://dl-cdn.alpinelinux.org/alpine
 PLATFORMS="linux/amd64=x86_64,linux/arm64=aarch64,linux/arm/v7=armv7,linux/arm/v6=armhf,linux/386=x86,linux/ppc64le=ppc64le,linux/s390x=s390x,linux/riscv64=riscv64,linux/loong64=loongarch64"
 SIGNING_KEY=0482D84022F52DF1C4E7CD43293ACD0907D9495A
-PULL_REQUEST_FILE="${PULL_REQUEST_FILE:-/dev/null}"
 VERSION_FILE=release.json
 CHANGE_DIRECTORY=.changes
 WORK_DIR="$(mktemp -d)"
@@ -24,7 +23,7 @@ cd "$(dirname "$0")/.."
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 main() {
-	[ -z "$OPTION" ] || die "'$OPTION' is not an option, expected none"
+	[[ "$OPTION" =~ ^(--pull-request)?$ ]] || die "'$OPTION' is not an option, expected --pull-request or none"
 	command -v docker > /dev/null || die "docker is not installed, src/verify.sh checks the signatures in the alpine image BASE_IMAGE pins"
 	read_newest_release
 	select_lines
@@ -38,7 +37,7 @@ main() {
 	write_notes
 	update_version
 	update_changelog
-	write_pull_request
+	open_pull_request
 }
 
 read_newest_release() {
@@ -248,22 +247,42 @@ update_changelog() {
 	ok "CHANGELOG.md lists $update under $BOLD## [$tag]$RESET"
 }
 
-write_pull_request() {
-	local removed
+open_pull_request() {
+	local removed title branch base new_pr open_pr
 	removed="$(awk '$1 == "removed" { print substr($2, 2) }' "$WORK_DIR/changes.txt" | head -n 1)"
+	if grep -q '^bumped ' "$WORK_DIR/changes.txt"; then
+		title="feat(release): bump Alpine version to v$version" branch="feat/alpine-v$version"
+	elif [ -n "$removed" ]; then
+		title="feat(release): remove the Alpine $removed line" branch="feat/alpine-v$removed-removal"
+	elif [ ! -s "$WORK_DIR/changes.txt" ]; then
+		title="build(image): bump $dependencies" branch="build/image-dependencies-$(sha256sum src/Dockerfile | cut -c 1-8)"
+	else
+		title="feat(release): bump the packages of Alpine v$version" branch="feat/alpine-v$version-packages-$(sha256sum src/upstream.json | cut -c 1-8)"
+	fi
 	{
-		if grep -q '^bumped ' "$WORK_DIR/changes.txt"; then
-			printf 'feat(release): bump Alpine version to v%s\nfeat/alpine-v%s\n' "$version" "$version"
-		elif [ -n "$removed" ]; then
-			printf 'feat(release): remove the Alpine %s line\nfeat/alpine-v%s-removal\n' "$removed" "$removed"
-		elif [ ! -s "$WORK_DIR/changes.txt" ]; then
-			printf 'build(image): bump %s\nbuild/image-dependencies-%s\n' "$dependencies" "$(sha256sum src/Dockerfile | cut -c 1-8)"
-		else
-			printf 'feat(release): bump the packages of Alpine v%s\nfeat/alpine-v%s-packages-%s\n' "$version" "$version" "$(sha256sum src/upstream.json | cut -c 1-8)"
-		fi
 		cat "$WORK_DIR/notes.md"
 		[ -z "$new_image_version" ] || printf '\nThe merge publishes %s.\n' "$(release_tag)"
-	} > "$PULL_REQUEST_FILE"
+	} > "$WORK_DIR/body.md"
+	base="$(git branch --show-current)"
+	[ "$base" = main ] || branch="$branch-${base//\//-}"
+	if [ "$OPTION" != --pull-request ]; then
+		info "--pull-request opens $title from $branch"
+		return
+	fi
+	if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+		info "$branch exists on origin already, its pull request is open or the branch was kept"
+		return
+	fi
+	printf '\n> [!IMPORTANT]\n> Squash merge this PR to keep the commit history clean.\n' >> "$WORK_DIR/body.md"
+	gh auth setup-git
+	git switch --quiet --create "$branch"
+	git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --all --quiet --message "$title"
+	git push --quiet --set-upstream origin "$branch"
+	new_pr="$(gh pr create --base "$base" --head "$branch" --title "$title" --label bot/upstream --body-file "$WORK_DIR/body.md")"
+	for open_pr in $(gh pr list --label bot/upstream --base "$base" --json url --jq '.[].url'); do
+		[ "$open_pr" = "$new_pr" ] || gh pr close "$open_pr" --delete-branch --comment "Superseded by $new_pr"
+	done
+	ok "$BOLD$new_pr$RESET opens $title"
 }
 
 next_version() {
