@@ -250,26 +250,20 @@ update_version() {
 }
 
 update_changelog() {
-	local tag tags=""
+	local tag
 	[ -n "$new_image_version" ] || return 0
-	: > "$WORK_DIR/sections.md"
-	for tag in $(release_tags); do
-		{
-			printf '## [%s] - %s\n\n' "$tag" "$(date +%Y-%m-%d)"
-			cat "$WORK_DIR/notes.md"
-			echo
-		} >> "$WORK_DIR/sections.md"
-		tags+="${tags:+, }## [$tag]"
-	done
-	awk -v sections="$WORK_DIR/sections.md" '
+	tag="$(release_tag)"
+	awk -v heading="## [$tag] - $(date +%Y-%m-%d)" -v notes="$WORK_DIR/notes.md" '
 		/^## \[v/ && !added {
-			while ((getline line < sections) > 0) print line
+			print heading "\n"
+			while ((getline line < notes) > 0) print line
+			print ""
 			added = 1
 		}
 		1
 	' CHANGELOG.md > "$WORK_DIR/CHANGELOG.md"
 	cp "$WORK_DIR/CHANGELOG.md" CHANGELOG.md
-	ok "CHANGELOG.md lists $update under $BOLD$tags$RESET"
+	ok "CHANGELOG.md lists $update under $BOLD## [$tag]$RESET"
 }
 
 next_version() {
@@ -282,8 +276,8 @@ next_version() {
 	esac
 }
 
-release_tags() {
-	awk -v image="$new_image_version" '{ print "v" $3 "-v" image }' "$WORK_DIR/lines.txt"
+release_tag() {
+	echo "v$(jq -r .alpine.latest.version src/upstream.json)-v$new_image_version"
 }
 
 release_notes() {

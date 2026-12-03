@@ -80,7 +80,7 @@ Missing description and license on ghcr.io
 - A prerelease writes the files under `## [Unreleased]`, keeps them and adds its version to the files that have none
 - A stable release writes the files under `## [v3.24.4-v1.4.0] - <date>` and removes them
 - `scripts/undo-release.sh` brings the files back as they were
-- A new Alpine release or a newer package needs no file, its pull request adds its sections
+- A new Alpine release or a newer package needs no file, its pull request adds its section
 
 ## Backport a fix
 
@@ -112,7 +112,7 @@ Missing description and license on ghcr.io
 
 ## Release an Alpine or package update
 
-The check upstream workflow opens one pull request per branch for every new Alpine release, branch or newer package, `feat(release): bump Alpine version to v3.24.5` or `feat(release): bump the packages of Alpine v3.24.4`. It sets the next image version in `release.json` and lists the updates under the section of every line in `CHANGELOG.md`, so squash merging it publishes the release:
+The check upstream workflow opens one pull request per branch for every new Alpine release, branch or newer package, `feat(release): bump Alpine version to v3.24.5` or `feat(release): bump the packages of Alpine v3.24.4`. It sets the next image version in `release.json` and lists the updates of every line in one section of `CHANGELOG.md`, so squash merging it publishes the release:
 
 - An Alpine patch or a newer package is a patch, a new or removed line a minor
 - A new Alpine branch such as v3.25 moves `latest` to it and keeps the branch `latest` leaves as the line `v3.24`
