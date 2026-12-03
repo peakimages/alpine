@@ -67,7 +67,6 @@ jobs:
     runs-on: ${{ matrix.runner }} # https://github.com/actions/runner-images
     timeout-minutes: 60
     strategy:
-      fail-fast: false
       matrix:
         line: ${{ fromJSON(needs.plan.outputs.lines) }}
         variant: [runtime, builder]
