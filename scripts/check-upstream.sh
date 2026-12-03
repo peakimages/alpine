@@ -196,12 +196,12 @@ write_notes() {
 	: > "$WORK_DIR/Removed.md"
 	printf '## Changes\n\n' > "$BODY_FILE"
 	while read -r type name old new; do
-		label="Alpine"
-		[ "$name" = latest ] || label="Alpine ${name#v}"
+		label="Alpine ${name#v}"
+		[ "$name" != latest ] || label="Alpine ${new%.*}"
 		upgrades="$(jq -r --arg name "$name" '[.alpine[$name].platforms[]?.upgrades | to_entries[] | "`\(.key)` \(.value)"] | unique | join(", ")' src/upstream.json)"
 		case "$type" in
 			added)
-				printf -- '- Alpine %s line, Alpine supports it until %s\n' "${name#v}" "$(support_end "$name")" >> "$WORK_DIR/Added.md"
+				printf -- '- Alpine %s line with v%s, Alpine supports it until %s\n' "${name#v}" "$new" "$(support_end "$name")" >> "$WORK_DIR/Added.md"
 				printf -- '- Add the Alpine %s line with Alpine v%s\n' "${name#v}" "$new" >> "$BODY_FILE"
 				;;
 			bumped)
