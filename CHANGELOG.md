@@ -11,28 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Minimal, hardened Alpine Linux base image from the official minirootfs
-  - The lines are Alpine `3.24`, `3.23` and `3.22`
   - The `runtime` variant runs as the `nonroot` user `65532` without a shell or package manager, the `builder` variant has BusyBox and apk and runs as root
   - The packages are always current, upgraded to their newest version in the Alpine branch between Alpine releases
   - The platforms are `amd64`, `arm64`, `arm/v7`, `arm/v6`, `386`, `riscv64`, `ppc64le`, `s390x` and `loong64`
-
-## [v3.23.8-v0.1.0] - 2026-12-02
-
-### Added
-
-- Minimal, hardened Alpine Linux base image from the official minirootfs
-  - The lines are Alpine `3.24`, `3.23` and `3.22`
-  - The `runtime` variant runs as the `nonroot` user `65532` without a shell or package manager, the `builder` variant has BusyBox and apk and runs as root
-  - The packages are always current, upgraded to their newest version in the Alpine branch between Alpine releases
-  - The platforms are `amd64`, `arm64`, `arm/v7`, `arm/v6`, `386`, `riscv64`, `ppc64le`, `s390x` and `loong64`
-
-## [v3.22.8-v0.1.0] - 2026-12-02
-
-### Added
-
-- Minimal, hardened Alpine Linux base image from the official minirootfs
-  - The lines are Alpine `3.24`, `3.23` and `3.22`
-  - The `runtime` variant runs as the `nonroot` user `65532` without a shell or package manager, the `builder` variant has BusyBox and apk and runs as root
-  - The packages are always current, upgraded to their newest version in the Alpine branch between Alpine releases
-  - The platforms are `amd64`, `arm64`, `arm/v7`, `arm/v6`, `386`, `riscv64`, `ppc64le`, `s390x` and `loong64`
-
+- Alpine 3.24 line with v3.24.4, Alpine supports it until 2028-06-01
+- Alpine 3.23 line with v3.23.8, Alpine supports it until 2027-11-01
+- Alpine 3.22 line with v3.22.8, Alpine supports it until 2027-05-01
