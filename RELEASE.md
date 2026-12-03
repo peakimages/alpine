@@ -1,6 +1,6 @@
 # Releases
 
-Every release is tagged `v<alpine version>-v<image version>`, such as `v3.24.4-v1.4.0-beta.1`. The `builder` variant is published as `3.24.4-builder-v1.4.0-beta.1`, the git tag and the GitHub release are those of the `runtime` variant.
+Every release is tagged `v<alpine version>-v<image version>`, such as `v3.24.4-v1.4.0-beta.1`, the line `latest` also gets a GitHub release. The `builder` variant is published as `3.24.4-builder-v1.4.0-beta.1`, the git tag and the GitHub release are those of the `runtime` variant.
 
 > [!IMPORTANT]
 > A push that changes `release.json` or `src/upstream.json` releases the versions they set, unless they are released already. Run `scripts/plan-version.sh` first to see what a push releases.
