@@ -69,8 +69,8 @@ jobs:
           git diff --quiet && exit 0
           { read -r title; read -r branch; } < "$RUNNER_TEMP/pull-request.md"
           [ "$BASE" = main ] || branch="$branch-${BASE//\//-}"
-          if [ -n "$(gh pr list --head "$branch" --json number --jq '.[0].number')" ]; then
-            echo "a pull request from $branch is open already"
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+            echo "$branch exists on origin already, its pull request is open or the branch was kept"
             exit 0
           fi
           tail -n +3 "$RUNNER_TEMP/pull-request.md" > "$RUNNER_TEMP/body.md"
