@@ -5,7 +5,6 @@ OPTION="$*"
 MIRROR=https://dl-cdn.alpinelinux.org/alpine
 PLATFORMS="linux/amd64=x86_64,linux/arm64=aarch64,linux/arm/v7=armv7,linux/arm/v6=armhf,linux/386=x86,linux/ppc64le=ppc64le,linux/s390x=s390x,linux/riscv64=riscv64,linux/loong64=loongarch64"
 SIGNING_KEY=0482D84022F52DF1C4E7CD43293ACD0907D9495A
-BODY_FILE="${BODY_FILE:-/dev/null}"
 PULL_REQUEST_FILE="${PULL_REQUEST_FILE:-/dev/null}"
 VERSION_FILE=release.json
 CHANGE_DIRECTORY=.changes
@@ -31,14 +30,15 @@ main() {
 	select_lines
 	pin_lines
 	compare_with_pinned
-	check_unreleased
 	write_upstream_json
 	verify_minirootfs
 	update_dockerfile
+	check_dependencies
+	check_unreleased
 	write_notes
-	write_pull_request
 	update_version
 	update_changelog
+	write_pull_request
 }
 
 read_newest_release() {
@@ -124,9 +124,11 @@ compare_with_pinned() {
 	while read -r name _; do
 		jq --arg name "$name" '{($name): .}' "$WORK_DIR/$name.json"
 	done < "$WORK_DIR/lines.txt" | jq -s --tab '{alpine: add}' > "$WORK_DIR/upstream.json"
+	bump="none" update=""
+	: > "$WORK_DIR/changes.txt"
 	if [ "$(jq -S . src/upstream.json)" = "$(jq -S . "$WORK_DIR/upstream.json")" ]; then
 		ok "src/upstream.json pins the newest Alpine release and packages of every line"
-		exit 0
+		return
 	fi
 	jq -r --slurpfile old src/upstream.json '$old[0].alpine as $old | .alpine as $new
 		| ([$new | keys_unsorted[] | select($old[.].version == null) | "added \(.) - \($new[.].version)"]
@@ -147,6 +149,45 @@ compare_with_pinned() {
 	info "src/upstream.json pins older Alpine releases or packages, the update ships $update"
 }
 
+write_upstream_json() {
+	[ -s "$WORK_DIR/changes.txt" ] || return 0
+	cp "$WORK_DIR/upstream.json" src/upstream.json
+	ok "src/upstream.json pins $BOLD$(awk '{ print $1 " " $3 }' "$WORK_DIR/lines.txt" | paste -sd , - | sed 's/,/, /g')$RESET with url, size and SHA-256 of every minirootfs and the packages to upgrade"
+}
+
+verify_minirootfs() {
+	local pins
+	[ -s "$WORK_DIR/changes.txt" ] || return 0
+	cp src/verify.sh src/alpine.asc "$WORK_DIR"
+	read -ra pins <<< "$(awk '{ print $1 ".json" }' "$WORK_DIR/lines.txt" | paste -sd ' ' -)"
+	docker run --rm -v "$WORK_DIR:/src" "$(sed -n 's/^ARG BASE_IMAGE=//p' src/Dockerfile)" sh -c 'apk add --no-cache gpgv jq > /dev/null || exit 1
+		for pin; do
+			for platform in $(jq -r ".platforms | keys[]" "/src/$pin"); do
+				sh /src/verify.sh "$pin" "$platform" && rm -rf /minirootfs || exit 1
+			done
+		done' sh "${pins[@]}" > /dev/null || die "src/verify.sh rejects a minirootfs that src/upstream.json pins"
+	ok "src/verify.sh accepts the minirootfs of every line and platform against the new pins and the signature of $SIGNING_KEY"
+}
+
+update_dockerfile() {
+	local latest
+	[ -s "$WORK_DIR/changes.txt" ] || return 0
+	latest="$(jq -r .alpine.latest.version src/upstream.json)"
+	sed -E "s|^ARG ALPINE_VERSION=.*|ARG ALPINE_VERSION=$latest|" src/Dockerfile > "$WORK_DIR/Dockerfile"
+	cp "$WORK_DIR/Dockerfile" src/Dockerfile
+	ok "src/Dockerfile sets ALPINE_VERSION $BOLD$latest$RESET"
+}
+
+check_dependencies() {
+	UPDATES_FILE="$WORK_DIR/updates.tsv" scripts/check-dependencies.sh
+	[ -s "$WORK_DIR/updates.tsv" ] || [ -s "$WORK_DIR/changes.txt" ] || exit 0
+	[ -s "$WORK_DIR/updates.tsv" ] || return 0
+	dependencies="$(awk -F '\t' '!seen[$2]++ { names[++count] = $2 }
+		END { if (count > 3) print count " dependencies"; else for (i = 1; i <= count; i++) printf "%s%s", names[i], (i == count ? "\n" : (i == count - 1 ? " and " : ", ")) }' "$WORK_DIR/updates.tsv")"
+	if grep -q '^minor' "$WORK_DIR/updates.tsv"; then bump="minor"; elif [ "$bump" = none ]; then bump="patch"; fi
+	update="${update:+$update with }$dependencies"
+}
+
 check_unreleased() {
 	local current count
 	current="$(git branch --show-current)"
@@ -163,81 +204,23 @@ check_unreleased() {
 	fi
 }
 
-write_upstream_json() {
-	cp "$WORK_DIR/upstream.json" src/upstream.json
-	ok "src/upstream.json pins $BOLD$(awk '{ print $1 " " $3 }' "$WORK_DIR/lines.txt" | paste -sd , - | sed 's/,/, /g')$RESET with url, size and SHA-256 of every minirootfs and the packages to upgrade"
-}
-
-verify_minirootfs() {
-	local pins
-	cp src/verify.sh src/alpine.asc "$WORK_DIR"
-	read -ra pins <<< "$(awk '{ print $1 ".json" }' "$WORK_DIR/lines.txt" | paste -sd ' ' -)"
-	docker run --rm -v "$WORK_DIR:/src" "$(sed -n 's/^ARG BASE_IMAGE=//p' src/Dockerfile)" sh -c 'apk add --no-cache gpgv jq > /dev/null || exit 1
-		for pin; do
-			for platform in $(jq -r ".platforms | keys[]" "/src/$pin"); do
-				sh /src/verify.sh "$pin" "$platform" && rm -rf /minirootfs || exit 1
-			done
-		done' sh "${pins[@]}" > /dev/null || die "src/verify.sh rejects a minirootfs that src/upstream.json pins"
-	ok "src/verify.sh accepts the minirootfs of every line and platform against the new pins and the signature of $SIGNING_KEY"
-}
-
-update_dockerfile() {
-	local latest
-	latest="$(jq -r .alpine.latest.version src/upstream.json)"
-	sed -E "s|^ARG ALPINE_VERSION=.*|ARG ALPINE_VERSION=$latest|" src/Dockerfile > "$WORK_DIR/Dockerfile"
-	cp "$WORK_DIR/Dockerfile" src/Dockerfile
-	ok "src/Dockerfile sets ALPINE_VERSION $BOLD$latest$RESET"
-}
-
 write_notes() {
 	local type name old new label upgrades
-	: > "$WORK_DIR/Added.md"
-	: > "$WORK_DIR/Changed.md"
-	: > "$WORK_DIR/Removed.md"
-	printf '## Changes\n\n' > "$BODY_FILE"
 	while read -r type name old new; do
 		label="Alpine ${name#v}"
 		[ "$name" != latest ] || label="Alpine ${new%.*}"
 		upgrades="$(jq -r --arg name "$name" '[.alpine[$name].platforms[]?.upgrades | to_entries[] | "`\(.key)` \(.value)"] | unique | join(", ")' src/upstream.json)"
 		case "$type" in
-			added)
-				printf -- '- Alpine %s line with v%s, Alpine supports it until %s\n' "${name#v}" "$new" "$(support_end "$name")" >> "$WORK_DIR/Added.md"
-				printf -- '- Add the Alpine %s line with Alpine v%s\n' "${name#v}" "$new" >> "$BODY_FILE"
-				;;
-			bumped)
-				printf -- '- %s from v%s to v%s, see %s\n' "$label" "$old" "$new" "$(release_notes "$old" "$new")" >> "$WORK_DIR/Changed.md"
-				printf -- '- Bump %s version from v%s to v%s, see %s\n' "$label" "$old" "$new" "$(release_notes "$old" "$new")" >> "$BODY_FILE"
-				;;
-			upgraded)
-				printf -- '- Packages of Alpine v%s\n' "$new" >> "$WORK_DIR/Changed.md"
-				printf -- '- Bump the packages of Alpine v%s\n' "$new" >> "$BODY_FILE"
-				;;
-			removed)
-				printf -- '- Alpine %s line, Alpine ended its support on %s\n' "${name#v}" "$(support_end "$name")" >> "$WORK_DIR/Removed.md"
-				printf -- '- Remove the Alpine %s line, Alpine ended its support on %s\n' "${name#v}" "$(support_end "$name")" >> "$BODY_FILE"
-				;;
+			added) printf 'Added\t- Alpine %s line with v%s, Alpine supports it until %s\n' "${name#v}" "$new" "$(support_end "$name")" ;;
+			bumped) printf 'Changed\t- %s from v%s to v%s, see %s\n' "$label" "$old" "$new" "$(release_notes "$old" "$new")" ;;
+			upgraded) printf 'Changed\t- Packages of Alpine v%s\n' "$new" ;;
+			removed) printf 'Removed\t- Alpine %s line, Alpine ended its support on %s\n' "${name#v}" "$(support_end "$name")" ;;
 		esac
-		[ "$type" = removed ] || [ -z "$upgrades" ] || printf -- '  - Packages newer than the minirootfs: %s\n' "$upgrades" | tee -a "$BODY_FILE" >> "$WORK_DIR/$([ "$type" = added ] && echo Added || echo Changed).md"
-	done < "$WORK_DIR/changes.txt"
-	: > "$WORK_DIR/notes.md"
-	for type in Added Changed Removed; do
-		[ -s "$WORK_DIR/$type.md" ] || continue
-		[ ! -s "$WORK_DIR/notes.md" ] || echo >> "$WORK_DIR/notes.md"
-		printf '### %s\n\n' "$type" >> "$WORK_DIR/notes.md"
-		cat "$WORK_DIR/$type.md" >> "$WORK_DIR/notes.md"
-	done
-}
-
-write_pull_request() {
-	local removed
-	removed="$(awk '$1 == "removed" { print substr($2, 2) }' "$WORK_DIR/changes.txt" | head -n 1)"
-	if grep -q '^bumped ' "$WORK_DIR/changes.txt"; then
-		printf 'feat(release): bump Alpine version to v%s\nfeat/alpine-v%s\n' "$version" "$version" > "$PULL_REQUEST_FILE"
-	elif [ -n "$removed" ]; then
-		printf 'feat(release): remove the Alpine %s line\nfeat/alpine-v%s-removal\n' "$removed" "$removed" > "$PULL_REQUEST_FILE"
-	else
-		printf 'feat(release): bump the packages of Alpine v%s\nfeat/alpine-v%s-packages-%s\n' "$version" "$version" "$(sha256sum src/upstream.json | cut -c 1-8)" > "$PULL_REQUEST_FILE"
-	fi
+		[ "$type" = removed ] || [ -z "$upgrades" ] || printf '%s\t  - Packages newer than the minirootfs: %s\n' "$([ "$type" = added ] && echo Added || echo Changed)" "$upgrades"
+	done < "$WORK_DIR/changes.txt" > "$WORK_DIR/notes.tsv"
+	awk -F '\t' '{ print "Changed\t- " $3 }' "$WORK_DIR/updates.tsv" >> "$WORK_DIR/notes.tsv"
+	awk -F '\t' '{ lines[$1] = lines[$1] $2 "\n" }
+		END { split("Added Changed Removed", sections, " "); for (i = 1; i <= 3; i++) if (sections[i] in lines) printf "%s### %s\n\n%s", (count++ ? "\n" : ""), sections[i], lines[sections[i]] }' "$WORK_DIR/notes.tsv" > "$WORK_DIR/notes.md"
 }
 
 update_version() {
@@ -245,7 +228,6 @@ update_version() {
 	[ "$new_image_version" != "$image_version" ] || return 0
 	jq --tab --arg version "$new_image_version" '.stable.image = $version' "$VERSION_FILE" > "$WORK_DIR/release.json"
 	cp "$WORK_DIR/release.json" "$VERSION_FILE"
-	printf -- '- Bump image version from v%s to v%s, the merge publishes it\n' "$image_version" "$new_image_version" >> "$BODY_FILE"
 	ok "$VERSION_FILE sets the stable version $image_version → $BOLD$new_image_version$RESET"
 }
 
@@ -264,6 +246,24 @@ update_changelog() {
 	' CHANGELOG.md > "$WORK_DIR/CHANGELOG.md"
 	cp "$WORK_DIR/CHANGELOG.md" CHANGELOG.md
 	ok "CHANGELOG.md lists $update under $BOLD## [$tag]$RESET"
+}
+
+write_pull_request() {
+	local removed
+	removed="$(awk '$1 == "removed" { print substr($2, 2) }' "$WORK_DIR/changes.txt" | head -n 1)"
+	{
+		if grep -q '^bumped ' "$WORK_DIR/changes.txt"; then
+			printf 'feat(release): bump Alpine version to v%s\nfeat/alpine-v%s\n' "$version" "$version"
+		elif [ -n "$removed" ]; then
+			printf 'feat(release): remove the Alpine %s line\nfeat/alpine-v%s-removal\n' "$removed" "$removed"
+		elif [ ! -s "$WORK_DIR/changes.txt" ]; then
+			printf 'build(image): bump %s\nbuild/image-dependencies-%s\n' "$dependencies" "$(sha256sum src/Dockerfile | cut -c 1-8)"
+		else
+			printf 'feat(release): bump the packages of Alpine v%s\nfeat/alpine-v%s-packages-%s\n' "$version" "$version" "$(sha256sum src/upstream.json | cut -c 1-8)"
+		fi
+		cat "$WORK_DIR/notes.md"
+		[ -z "$new_image_version" ] || printf '\nThe merge publishes %s.\n' "$(release_tag)"
+	} > "$PULL_REQUEST_FILE"
 }
 
 next_version() {
