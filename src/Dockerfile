@@ -2,11 +2,11 @@
 # https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.29.0
 
 # Set by scripts/check-upstream.sh
-ARG ALPINE_VERSION=3.24.4
+ARG ALPINE_VERSION=3.25.0
 
 # Dependencies
-# https://hub.docker.com/_/alpine/tags?name=3.24.4
-ARG BASE_IMAGE=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+# https://hub.docker.com/_/alpine/tags?name=3.25.0
+ARG BASE_IMAGE=alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Set by the build workflow
 ARG IMAGE_VERSION

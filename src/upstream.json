@@ -1,6 +1,75 @@
 {
 	"alpine": {
 		"latest": {
+			"version": "3.25.0",
+			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+			"platforms": {
+				"linux/amd64": {
+					"arch": "x86_64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
+					"size": 3715252,
+					"sha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568",
+					"upgrades": {}
+				},
+				"linux/arm64": {
+					"arch": "aarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+					"size": 4043683,
+					"sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+					"upgrades": {}
+				},
+				"linux/arm/v7": {
+					"arch": "armv7",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/alpine-minirootfs-3.25.0-armv7.tar.gz",
+					"size": 3195619,
+					"sha256": "0bfc1d72e51e9549422457c6af82d9372bf9eb843da3750a81b74af71b05cc8f",
+					"upgrades": {}
+				},
+				"linux/arm/v6": {
+					"arch": "armhf",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armhf/alpine-minirootfs-3.25.0-armhf.tar.gz",
+					"size": 3453337,
+					"sha256": "9660d96882b489d5bb748baed1375acc57a24802f73c90315c87cce20470fca3",
+					"upgrades": {}
+				},
+				"linux/386": {
+					"arch": "x86",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86/alpine-minirootfs-3.25.0-x86.tar.gz",
+					"size": 3562574,
+					"sha256": "61ac1cc5ade20a8ffdfd7d021924448b9967498e00e1912eed1106ed8aeaa030",
+					"upgrades": {}
+				},
+				"linux/ppc64le": {
+					"arch": "ppc64le",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/ppc64le/alpine-minirootfs-3.25.0-ppc64le.tar.gz",
+					"size": 3697730,
+					"sha256": "6e27268e929727c9998a653cea830ec0ebf1ebb876b33e5237999553171081b2",
+					"upgrades": {}
+				},
+				"linux/s390x": {
+					"arch": "s390x",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/s390x/alpine-minirootfs-3.25.0-s390x.tar.gz",
+					"size": 3630144,
+					"sha256": "26140d79684d7e836e338c65542aa769a1f9cddc72da61d3c6cca7c288d05390",
+					"upgrades": {}
+				},
+				"linux/riscv64": {
+					"arch": "riscv64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-minirootfs-3.25.0-riscv64.tar.gz",
+					"size": 3466301,
+					"sha256": "9f059906a5ce5281062edf56540e5b4cc281e24f173c4a1ce1d7e8b799d4991f",
+					"upgrades": {}
+				},
+				"linux/loong64": {
+					"arch": "loongarch64",
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/loongarch64/alpine-minirootfs-3.25.0-loongarch64.tar.gz",
+					"size": 3413308,
+					"sha256": "88d2b580cb770b248c681ef0d216f31b0c6fb09620f5c7895acad7539c21f353",
+					"upgrades": {}
+				}
+			}
+		},
+		"v3.24": {
 			"version": "3.24.4",
 			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
 			"platforms": {

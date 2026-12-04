@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v3.25.0-v0.2.0] - 2026-12-04
+
+### Added
+
+- Alpine 3.25 line with v3.25.0, Alpine supports it until 2028-11-01
+
+### Changed
+
+- The `latest` and `3` tags from the Alpine 3.24 line to the 3.25 line, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.0-released/)
+- `alpine` image of the `build` stage from 3.24.4 to 3.25.0
+
 ## [v3.24.4-v0.1.0] - 2026-12-02
 
 ### Added
