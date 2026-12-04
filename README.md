@@ -11,7 +11,7 @@
 A minimal and hardened Alpine Linux base image from the official minirootfs, in two variants for nine platforms: `runtime` runs programs that need musl, `builder` builds programs on alpine linux.
 
 > [!IMPORTANT]
-> `peakimages/alpine` is currently **v0** and subject to breaking changes prior to `v1.0.0`. Pin to a specific version like `peakimages/alpine:3.24.4-v0.1.0` to avoid breaking changes.
+> `peakimages/alpine` is currently **v0** and subject to breaking changes prior to `v1.0.0`. Pin to a specific version like `peakimages/alpine:3.25.0-v0.2.0` to avoid breaking changes.
 
 ### What Makes This Image Different?
 
@@ -36,7 +36,7 @@ Build the program in `builder` and copy it into `runtime` in the next stage. `ru
 ### Docker Pull
 
 ```sh
-docker pull peakimages/alpine:3.24.4-v0.1.0
+docker pull peakimages/alpine:3.25.0-v0.2.0
 ```
 
 > [!NOTE]
@@ -45,12 +45,12 @@ docker pull peakimages/alpine:3.24.4-v0.1.0
 ### Dockerfile
 
 ```dockerfile
-FROM peakimages/alpine:3.24.4-builder-v0.1.0 AS build
+FROM peakimages/alpine:3.25.0-builder-v0.2.0 AS build
 RUN apk add --no-cache build-base
 COPY main.c .
 RUN gcc -O2 -o /app main.c
 
-FROM peakimages/alpine:3.24.4-v0.1.0
+FROM peakimages/alpine:3.25.0-v0.2.0
 COPY --from=build /app /usr/local/bin/app
 ENTRYPOINT ["/usr/local/bin/app"]
 ```
@@ -67,8 +67,8 @@ peakimages/alpine:{{alpine-version}}-{{variant}}-v{{image-version}}
 
 | Flavor  | Variant   | Best For                                                                                        | Example                                   |
 | ------- | --------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| default | `runtime` | Programs dynamically linked against musl, as the final stage of an image                        | `peakimages/alpine:3.24.4-v0.1.0`         |
-| default | `builder` | Build stages that compile on Alpine with musl and `build-base`, the `build-essential` of Alpine | `peakimages/alpine:3.24.4-builder-v0.1.0` |
+| default | `runtime` | Programs dynamically linked against musl, as the final stage of an image                        | `peakimages/alpine:3.25.0-v0.2.0`         |
+| default | `builder` | Build stages that compile on Alpine with musl and `build-base`, the `build-essential` of Alpine | `peakimages/alpine:3.25.0-builder-v0.2.0` |
 
 ### Contents
 
@@ -84,12 +84,12 @@ peakimages/alpine:{{alpine-version}}-{{variant}}-v{{image-version}}
 
 | Tag                              | Meaning                                                                       |
 | -------------------------------- | ----------------------------------------------------------------------------- |
-| `3.24.4-v0.1.0`                  | Immutable: Alpine 3.24.4 built as image v0.1.0, never rebuilt                 |
-| `3.24.4`, `3.24`, `3`            | Newest release of that Alpine patch, minor or major version                   |
-| `3.23`, `3.22`                   | Newest release of an older Alpine line that Alpine still supports             |
+| `3.25.0-v0.2.0`                  | Immutable: Alpine 3.25.0 built as image v0.2.0, never rebuilt                 |
+| `3.25.0`, `3.25`, `3`            | Newest release of that Alpine patch, minor or major version                   |
+| `3.24`, `3.23`, `3.22`           | Newest release of an older Alpine line that Alpine still supports             |
 | `latest`                         | Newest release                                                                |
-| `preview`                        | Newest prerelease, like `3.24.4-v0.2.0-beta.1`, until its release replaces it |
-| `latest-builder`, `3.24-builder` | Every tag above for the `builder` variant, with `-builder` after it           |
+| `preview`                        | Newest prerelease, like `3.25.0-v0.3.0-beta.1`, until its release replaces it |
+| `latest-builder`, `3.25-builder` | Every tag above for the `builder` variant, with `-builder` after it           |
 
 ### Registries
 
@@ -135,7 +135,7 @@ trivy image peakimages/alpine:latest
 
 Every Alpine patch and every newer package becomes a patch version of the image, every new Alpine branch a minor version with a new line. A check for them runs every two hours.
 
-The image version follows semantic versioning independently of Alpine, a tag is `<Alpine version>-v<image version>`, such as `3.24.4-v0.1.0`. Every release is listed in [CHANGELOG.md](CHANGELOG.md).
+The image version follows semantic versioning independently of Alpine, a tag is `<Alpine version>-v<image version>`, such as `3.25.0-v0.2.0`. Every release is listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Trademarks
 
