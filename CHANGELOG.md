@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v3.25.0-v0.2.0] - 2026-12-04
+
+### Added
+
+- Alpine 3.24 line with v3.24.4, Alpine supports it until 2028-06-01
+  - Packages newer than the minirootfs: `apk-tools` 3.0.11-r0, `busybox-binsh` 1.37.0-r32, `busybox` 1.37.0-r32, `libapk` 3.0.11-r0, `libcrypto3` 3.5.10-r0, `libssl3` 3.5.10-r0, `ssl_client` 1.37.0-r32, `zlib` 1.4-r0
+
+### Changed
+
+- Alpine 3.25 from v3.24.4 to v3.25.0, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.0-released/)
+- alpine image from 3.24.4 to 3.25.0, see its [tags](https://hub.docker.com/_/alpine/tags?name=3.25.0)
+
 ## [v3.24.4-v0.1.0] - 2026-12-02
 
 ### Added
