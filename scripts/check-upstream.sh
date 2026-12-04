@@ -150,6 +150,7 @@ compare_with_pinned() {
 
 write_upstream_json() {
 	[ -s "$WORK_DIR/changes.txt" ] || return 0
+	cp src/upstream.json "$WORK_DIR/pinned.json"
 	cp "$WORK_DIR/upstream.json" src/upstream.json
 	ok "src/upstream.json pins $BOLD$(awk '{ print $1 " " $3 }' "$WORK_DIR/lines.txt" | paste -sd , - | sed 's/,/, /g')$RESET with url, size and SHA-256 of every minirootfs and the packages to upgrade"
 }
@@ -209,6 +210,13 @@ write_notes() {
 		label="Alpine ${name#v}"
 		[ "$name" != latest ] || label="Alpine ${new%.*}"
 		upgrades="$(jq -r --arg name "$name" '[.alpine[$name].platforms[]?.upgrades | to_entries[] | "`\(.key)` \(.value)"] | unique | join(", ")' src/upstream.json)"
+		[ "$type" != added ] || [ "$(jq -Sc .alpine.latest "$WORK_DIR/pinned.json")" != "$(jq -Sc --arg name "$name" '.alpine[$name]' src/upstream.json)" ] || continue
+		if [ "$type" = bumped ] && [ "$name" = latest ] && [ "${old%.*}" != "${new%.*}" ]; then
+			printf 'Added\t- Alpine %s line with v%s, Alpine supports it until %s\n' "${new%.*}" "$new" "$(support_end "v${new%.*}")"
+			[ -z "$upgrades" ] || printf 'Added\t  - Packages newer than the minirootfs: %s\n' "$upgrades"
+			printf "Changed\t- The \`latest\` and \`%s\` tags from the Alpine %s line to the %s line, see %s\n" "${new%%.*}" "${old%.*}" "${new%.*}" "$(release_notes "$old" "$new")"
+			continue
+		fi
 		case "$type" in
 			added) printf 'Added\t- Alpine %s line with v%s, Alpine supports it until %s\n' "${name#v}" "$new" "$(support_end "$name")" ;;
 			bumped) printf 'Changed\t- %s from v%s to v%s, see %s\n' "$label" "$old" "$new" "$(release_notes "$old" "$new")" ;;
