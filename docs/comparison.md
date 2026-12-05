@@ -1,19 +1,28 @@
 # Comparison with other Alpine images
 
-`peakimages/alpine` compared to the official `alpine` image and Docker Hardened Images, all Alpine 3.24.
+`peakimages/alpine` compared to the official `alpine` image and Docker Hardened Images, all Alpine 3.24, the newest release of Docker Hardened Images.
 
-|                                         | `peakimages/alpine`        | `peakimages/alpine` (`builder`) | `alpine`                   | `dhi.io/alpine-base`                    | `dhi.io/alpine-base` (`dev`)            |
-| --------------------------------------- | -------------------------- | ------------------------------- | -------------------------- | --------------------------------------- | --------------------------------------- |
-| Built from                              | Alpine minirootfs          | Alpine minirootfs               | Alpine minirootfs          | Docker's Alpine packages                | Docker's Alpine packages                |
-| Rootless                                | ✅                         | ❌ (`nonroot` present)          | ❌                         | ✅                                      | ❌ (`nonroot` present)                  |
-| User                                    | 65532 (nonroot)            | root                            | root                       | 65532 (nonroot)                         | root                                    |
-| No login to pull                        | ✅                         | ✅                              | ✅                         | ❌                                      | ❌                                      |
-| No shell                                | ✅                         | ❌ (BusyBox)                    | ❌ (BusyBox)               | ❌ (BusyBox)                            | ❌ (BusyBox)                            |
-| No package manager                      | ✅                         | ❌ (apk)                        | ❌ (apk)                   | ✅                                      | ❌ (apk)                                |
-| Packages                                | 4                          | 16                              | 16                         | 7                                       | 10                                      |
-| Package updates between Alpine releases | ✅                         | ✅                              | ❌                         | ✅                                      | ✅                                      |
-| SBOM and provenance                     | ✅ (SPDX, SLSA provenance) | ✅ (SPDX, SLSA provenance)      | ✅ (SPDX, SLSA provenance) | ✅ (SPDX, SLSA provenance, VEX, signed) | ✅ (SPDX, SLSA provenance, VEX, signed) |
-| Compressed[^1]                          | 0.54 MB                    | 3.61 MB                         | 3.85 MB                    | 3.32 MB                                 | 3.56 MB                                 |
-| Platforms                               | 9                          | 9                               | 8                          | 2                                       | 2                                       |
+|                                         | `peakimages/alpine`                     | `peakimages/alpine` (`builder`) | `alpine`                   | `dhi.io/static` (musl)                  | `dhi.io/alpine-base`                    | `dhi.io/alpine-base` (`dev`)            |
+| --------------------------------------- | --------------------------------------- | ------------------------------- | -------------------------- | --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Built from                              | Alpine minirootfs                       | Alpine minirootfs               | Alpine minirootfs          | Docker's Alpine packages                | Docker's Alpine packages                | Docker's Alpine packages                |
+| Alpine 3.25, released 2026-12-03[^1]    | ✅ (2026-12-04)                         | ✅ (2026-12-04)                 | ✅ (2026-12-04)            | ❌                                      | ❌                                      | ❌                                      |
+| Rootless                                | ✅                                      | ❌ (`nonroot` present)          | ❌                         | ✅                                      | ✅                                      | ❌ (`nonroot` present)                  |
+| User                                    | 65532 (nonroot)                         | root                            | root                       | 65532 (nonroot)                         | 65532 (nonroot)                         | root                                    |
+| Writable working directory              | ✅ (`/home/nonroot`, owned by the user) | ⚠️ (`/`, as root)               | ⚠️ (`/`, as root)          | ❌ (`/`, owned by root)                 | ❌ (`/`, owned by root)                 | ⚠️ (`/`, as root)                       |
+| No login to pull                        | ✅                                      | ✅                              | ✅                         | ❌                                      | ❌                                      | ❌                                      |
+| No shell                                | ✅                                      | ❌ (BusyBox)                    | ❌ (BusyBox)               | ✅                                      | ❌ (BusyBox)                            | ❌ (BusyBox)                            |
+| No package manager                      | ✅                                      | ❌ (apk)                        | ❌ (apk)                   | ✅                                      | ✅                                      | ❌ (apk)                                |
+| Packages                                | 4                                       | 16                              | 16                         | 5                                       | 7                                       | 10                                      |
+| Package updates between Alpine releases | ✅                                      | ✅                              | ❌                         | ✅                                      | ✅                                      | ✅                                      |
+| Fixable vulnerabilities[^2]             | 0                                       | 0                               | 14                         | 0                                       | 0                                       | 0                                       |
+| Known vulnerabilities[^2]               | 0                                       | 1, none fixable                 | 17                         | 2, none fixable                         | 9, none fixable                         | 9, none fixable                         |
+| SBOM and provenance                     | ✅ (SPDX, SLSA provenance)              | ✅ (SPDX, SLSA provenance)      | ✅ (SPDX, SLSA provenance) | ✅ (SPDX, SLSA provenance, VEX, signed) | ✅ (SPDX, SLSA provenance, VEX, signed) | ✅ (SPDX, SLSA provenance, VEX, signed) |
+| Uncompressed[^3]                        | 0.93 MB                                 | 8.74 MB                         | 8.71 MB                    | 2.03 MB                                 | 8.05 MB                                 | 8.57 MB                                 |
+| Compressed[^3]                          | 0.54 MB                                 | 3.62 MB                         | 3.86 MB                    | 0.74 MB                                 | 3.33 MB                                 | 3.57 MB                                 |
+| Platforms                               | 9                                       | 9                               | 8                          | 2                                       | 2                                       | 2                                       |
 
-[^1]: Measured for `linux/amd64` on 2026-12-01.
+[^1]: The images were published on the date in parentheses, Docker Hardened Images had no Alpine 3.25 image on 2026-12-05.
+
+[^2]: Counted by grype on 2026-12-05 as distinct IDs. The `builder` variant and `alpine` have CVE-2025-60876 of BusyBox, which Alpine has not fixed. grype matches the musl of Docker Hardened Images to two CVEs by its name and version, and `dhi.io/alpine-base` has seven open advisories of Docker for its OpenSSL.
+
+[^3]: Measured for `linux/amd64` on 2026-12-05, uncompressed is the size of the decompressed layers.
