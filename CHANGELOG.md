@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v3.25.0-v0.2.1] - 2026-12-11
+
+### Changed
+
+- Packages of Alpine v3.25.0
+  - Packages newer than the minirootfs: `apk-tools` 3.0.12-r0, `libapk` 3.0.12-r0
+- Packages of Alpine v3.24.4
+  - Packages newer than the minirootfs: `apk-tools` 3.0.12-r0, `busybox-binsh` 1.37.0-r32, `busybox` 1.37.0-r32, `libapk` 3.0.12-r0, `libcrypto3` 3.5.10-r0, `libssl3` 3.5.10-r0, `ssl_client` 1.37.0-r32, `zlib` 1.4-r0
+- Packages of Alpine v3.23.8
+  - Packages newer than the minirootfs: `apk-tools` 3.0.12-r0, `busybox-binsh` 1.37.0-r31, `busybox` 1.37.0-r31, `libapk` 3.0.12-r0, `libcrypto3` 3.5.10-r0, `libssl3` 3.5.10-r0, `ssl_client` 1.37.0-r31, `zlib` 1.4-r0
+- Packages of Alpine v3.22.8
+  - Packages newer than the minirootfs: `apk-tools` 2.14.14-r0, `busybox-binsh` 1.37.0-r21, `busybox` 1.37.0-r21, `libapk2` 2.14.14-r0, `libcrypto3` 3.5.10-r0, `libssl3` 3.5.10-r0, `ssl_client` 1.37.0-r21, `zlib` 1.4-r0
+
 ## [v3.25.0-v0.2.0] - 2026-12-04
 
 ### Added
