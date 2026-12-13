@@ -470,8 +470,10 @@
 					"size": 3482553,
 					"sha256": "8e30123124a53fde96125d4c45818f1c20adfcc32c7de7bfb0e3bc7c1b4d8f6e",
 					"upgrades": {
+						"apk-tools": "2.14.14-r0",
 						"busybox": "1.37.0-r21",
 						"busybox-binsh": "1.37.0-r21",
+						"libapk2": "2.14.14-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r21",
