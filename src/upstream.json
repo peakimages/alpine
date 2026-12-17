@@ -1,98 +1,71 @@
 {
 	"alpine": {
 		"latest": {
-			"version": "3.25.0",
+			"version": "3.25.1",
 			"signing_key": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
 			"platforms": {
 				"linux/amd64": {
 					"arch": "x86_64",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
-					"size": 3715252,
-					"sha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz",
+					"size": 3722961,
+					"sha256": "b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53",
+					"upgrades": {}
 				},
 				"linux/arm64": {
 					"arch": "aarch64",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
-					"size": 4043683,
-					"sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz",
+					"size": 4048131,
+					"sha256": "ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964",
+					"upgrades": {}
 				},
 				"linux/arm/v7": {
 					"arch": "armv7",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/alpine-minirootfs-3.25.0-armv7.tar.gz",
-					"size": 3195619,
-					"sha256": "0bfc1d72e51e9549422457c6af82d9372bf9eb843da3750a81b74af71b05cc8f",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/alpine-minirootfs-3.25.1-armv7.tar.gz",
+					"size": 3198979,
+					"sha256": "8613f913a130001b88e2477f6c032da5c170eb7854aff9a5f3e25c6225235469",
+					"upgrades": {}
 				},
 				"linux/arm/v6": {
 					"arch": "armhf",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armhf/alpine-minirootfs-3.25.0-armhf.tar.gz",
-					"size": 3453337,
-					"sha256": "9660d96882b489d5bb748baed1375acc57a24802f73c90315c87cce20470fca3",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armhf/alpine-minirootfs-3.25.1-armhf.tar.gz",
+					"size": 3455281,
+					"sha256": "f121bcc576fe79dbf215102fbf329b199cc3e82d05e21de1e09618adff80ae30",
+					"upgrades": {}
 				},
 				"linux/386": {
 					"arch": "x86",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86/alpine-minirootfs-3.25.0-x86.tar.gz",
-					"size": 3562574,
-					"sha256": "61ac1cc5ade20a8ffdfd7d021924448b9967498e00e1912eed1106ed8aeaa030",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86/alpine-minirootfs-3.25.1-x86.tar.gz",
+					"size": 3564403,
+					"sha256": "791a9ba30055c227a16aa05a0a21fc8c5c25c148861b0ce238c6082ca892d17e",
+					"upgrades": {}
 				},
 				"linux/ppc64le": {
 					"arch": "ppc64le",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/ppc64le/alpine-minirootfs-3.25.0-ppc64le.tar.gz",
-					"size": 3697730,
-					"sha256": "6e27268e929727c9998a653cea830ec0ebf1ebb876b33e5237999553171081b2",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/ppc64le/alpine-minirootfs-3.25.1-ppc64le.tar.gz",
+					"size": 3699658,
+					"sha256": "9809f810708eb58c8ddca1dbfc160a11d5511ef7b27d9ea7002ad30e1defb768",
+					"upgrades": {}
 				},
 				"linux/s390x": {
 					"arch": "s390x",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/s390x/alpine-minirootfs-3.25.0-s390x.tar.gz",
-					"size": 3630144,
-					"sha256": "26140d79684d7e836e338c65542aa769a1f9cddc72da61d3c6cca7c288d05390",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/s390x/alpine-minirootfs-3.25.1-s390x.tar.gz",
+					"size": 3630990,
+					"sha256": "9f37126b2dfa226c79fceca01fe1d71a5039b5eeb64e267fee931b6e3260ec93",
+					"upgrades": {}
 				},
 				"linux/riscv64": {
 					"arch": "riscv64",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-minirootfs-3.25.0-riscv64.tar.gz",
-					"size": 3466301,
-					"sha256": "9f059906a5ce5281062edf56540e5b4cc281e24f173c4a1ce1d7e8b799d4991f",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-minirootfs-3.25.1-riscv64.tar.gz",
+					"size": 3469762,
+					"sha256": "a063c755016f21902d3fee36674737e9dffd2008b610eeefe59221512c93cd72",
+					"upgrades": {}
 				},
 				"linux/loong64": {
 					"arch": "loongarch64",
-					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/loongarch64/alpine-minirootfs-3.25.0-loongarch64.tar.gz",
-					"size": 3413308,
-					"sha256": "88d2b580cb770b248c681ef0d216f31b0c6fb09620f5c7895acad7539c21f353",
-					"upgrades": {
-						"apk-tools": "3.0.12-r0",
-						"libapk": "3.0.12-r0"
-					}
+					"url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/loongarch64/alpine-minirootfs-3.25.1-loongarch64.tar.gz",
+					"size": 3415246,
+					"sha256": "b4f082b6427563d40c51a951f3125371d3d1d6b89468e88009061bcb5500a3ac",
+					"upgrades": {}
 				}
 			}
 		},
