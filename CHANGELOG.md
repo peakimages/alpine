@@ -6,11 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [v3.25.1-v0.2.3] - 2026-12-16
+## [v3.25.1-v0.2.3] - 2026-12-17
 
 ### Changed
 
 - Alpine 3.25 from v3.25.0 to v3.25.1, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.1-released/)
+  - `busybox`, `busybox-binsh` and `ssl_client` from 1.38.0-r9 to 1.38.0-r13 on `linux/amd64`, `linux/386`, `linux/ppc64le`, `linux/s390x`, `linux/riscv64` and `linux/loong64`
+- Packages of Alpine v3.24.4
+  - `busybox`, `busybox-binsh` and `ssl_client` from 1.37.0-r32 to 1.37.0-r35 on `linux/amd64`, `linux/386`, `linux/ppc64le`, `linux/s390x`, `linux/riscv64` and `linux/loong64`
+- Packages of Alpine v3.23.8
+  - `busybox`, `busybox-binsh` and `ssl_client` from 1.37.0-r31 to 1.37.0-r34 on `linux/amd64`, `linux/386`, `linux/ppc64le`, `linux/s390x`, `linux/riscv64` and `linux/loong64`
+- Packages of Alpine v3.22.8
+  - `busybox`, `busybox-binsh` and `ssl_client` from 1.37.0-r21 to 1.37.0-r24 on `linux/amd64`, `linux/ppc64le`, `linux/s390x` and `linux/riscv64`, and to 1.37.0-r23 on `linux/386` and `linux/loong64`
 - `alpine` image of the `build` stage from 3.25.0 to 3.25.1
 
 ## [v3.25.0-v0.2.2] - 2026-12-13
