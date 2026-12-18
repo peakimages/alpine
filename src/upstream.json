@@ -10,8 +10,10 @@
 					"size": 3722961,
 					"sha256": "b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				},
@@ -42,8 +44,10 @@
 					"size": 3564403,
 					"sha256": "791a9ba30055c227a16aa05a0a21fc8c5c25c148861b0ce238c6082ca892d17e",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				},
@@ -53,8 +57,10 @@
 					"size": 3699658,
 					"sha256": "9809f810708eb58c8ddca1dbfc160a11d5511ef7b27d9ea7002ad30e1defb768",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				},
@@ -64,8 +70,10 @@
 					"size": 3630990,
 					"sha256": "9f37126b2dfa226c79fceca01fe1d71a5039b5eeb64e267fee931b6e3260ec93",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				},
@@ -75,8 +83,10 @@
 					"size": 3469762,
 					"sha256": "a063c755016f21902d3fee36674737e9dffd2008b610eeefe59221512c93cd72",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				},
@@ -86,8 +96,10 @@
 					"size": 3415246,
 					"sha256": "b4f082b6427563d40c51a951f3125371d3d1d6b89468e88009061bcb5500a3ac",
 					"upgrades": {
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.38.0-r13",
 						"busybox-binsh": "1.38.0-r13",
+						"libapk": "3.0.13-r0",
 						"ssl_client": "1.38.0-r13"
 					}
 				}
@@ -103,10 +115,10 @@
 					"size": 3704088,
 					"sha256": "cdaa38cb8de3537967ee5b6c9b6cd00cc962da2b018e6eea48696bb274923012",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -167,10 +179,10 @@
 					"size": 3545978,
 					"sha256": "df793865bf166c10acaad3a4d5d40498f9ee3f89fa405d39c7f540464fb3b0c1",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -183,10 +195,10 @@
 					"size": 3682274,
 					"sha256": "1d3b4cf358653265f42e2b465fd2e3ab44966ab20eacda3dd6da4bcf5efe4f53",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -199,10 +211,10 @@
 					"size": 3616280,
 					"sha256": "a9ca217e1f040091f12fe194f2571ba213b67b58df0bb97483ff67b7fb844a20",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -215,10 +227,10 @@
 					"size": 3451625,
 					"sha256": "010683db6c73b3ad1c334fc8f93f64ae748ef67ae6d69e964929aeaf8517bff3",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -231,10 +243,10 @@
 					"size": 3396632,
 					"sha256": "19b35a5f16364e553fea080c8829e8ee7f39d5082bae90a923138af2bac33626",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r35",
 						"busybox-binsh": "1.37.0-r35",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r35",
@@ -253,10 +265,10 @@
 					"size": 3702300,
 					"sha256": "56e2810205c17a5dff78cdd7b2c2af4ccdef16f18d765d5bb0f527438b136676",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -317,10 +329,10 @@
 					"size": 3544284,
 					"sha256": "2e8ba8a8801fb74cd0d32ab8ba8bae3f6ba9f271ed6a086f5ce4cb0226ee4ed4",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -333,10 +345,10 @@
 					"size": 3679859,
 					"sha256": "273a456c29e65f18a02b29d7e9227e0e31b7034c83b736e7f936c7342b60792f",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -349,10 +361,10 @@
 					"size": 3614435,
 					"sha256": "d81a93017088cccc972128a52c97e43845ad6dc0e8b167d4977cfe68bc44e462",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -365,10 +377,10 @@
 					"size": 3448347,
 					"sha256": "8d811b1aff11a6e40433c219142e06496a4f92dd06d86eefca58f62602ce3f24",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -381,10 +393,10 @@
 					"size": 3394850,
 					"sha256": "59cd1f7b6c13936586cfba01ceb68f5b5974be112614820cb055e60b0e999055",
 					"upgrades": {
-						"apk-tools": "3.0.12-r0",
+						"apk-tools": "3.0.13-r0",
 						"busybox": "1.37.0-r34",
 						"busybox-binsh": "1.37.0-r34",
-						"libapk": "3.0.12-r0",
+						"libapk": "3.0.13-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
 						"ssl_client": "1.37.0-r34",
@@ -468,12 +480,12 @@
 					"sha256": "8e30123124a53fde96125d4c45818f1c20adfcc32c7de7bfb0e3bc7c1b4d8f6e",
 					"upgrades": {
 						"apk-tools": "2.14.14-r0",
-						"busybox": "1.37.0-r23",
-						"busybox-binsh": "1.37.0-r23",
+						"busybox": "1.37.0-r24",
+						"busybox-binsh": "1.37.0-r24",
 						"libapk2": "2.14.14-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
-						"ssl_client": "1.37.0-r23",
+						"ssl_client": "1.37.0-r24",
 						"zlib": "1.4-r0"
 					}
 				},
@@ -532,12 +544,12 @@
 					"sha256": "10a735c456328c516efb1e548f25a6545acc7cf28bf6b715a39c0a0b465bfe87",
 					"upgrades": {
 						"apk-tools": "2.14.14-r0",
-						"busybox": "1.37.0-r23",
-						"busybox-binsh": "1.37.0-r23",
+						"busybox": "1.37.0-r24",
+						"busybox-binsh": "1.37.0-r24",
 						"libapk2": "2.14.14-r0",
 						"libcrypto3": "3.5.10-r0",
 						"libssl3": "3.5.10-r0",
-						"ssl_client": "1.37.0-r23",
+						"ssl_client": "1.37.0-r24",
 						"zlib": "1.4-r0"
 					}
 				}
